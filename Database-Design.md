@@ -7,6 +7,13 @@ Password | Text
 Year | TinyInt
 IsAdmin | TinyInt
 
+## API Keys
+Name | Type
+-----|-----
+ID | Autonumber
+Username | Text
+APIKey | Text
+
 ## Files
 Name | Type
 -----|-----
