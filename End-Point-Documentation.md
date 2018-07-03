@@ -1,7 +1,7 @@
 This page describes the purpose of the endpoints and necessary data to be submitted by POST
 
 End Point | Description | Authorisation Level | Parameters
-----------------------------------------------------------
+----------|-------------|---------------------|-----------
 /accounts/login/ | Creates an API Key enabling access to the data | None | POST: username, password
 /accounts/details/ | Checks the time remaining and authorisation level of a user | Student | None 
 /accounts/create/ | Creates a new account | Admin | POST: username, year, admin
