@@ -21,6 +21,7 @@ ID | Autonumber
 Name | Text
 AddedDate | Int
 ExpiryDate | Int
+Type| TinyInt
 Link | Text
 
 ## Links
