@@ -1,6 +1,6 @@
 ## Accounts
 Name | Type
------------
+-----|-----
 ID | Autonumber
 Username | Text
 Password | Text
