@@ -4,7 +4,7 @@ Name | Type
 ID | Autonumber
 Username | Text
 Password | Text
-Year | Int
+Year | TinyInt
 IsAdmin | TinyInt
 
 ## Files
