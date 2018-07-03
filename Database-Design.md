@@ -5,7 +5,7 @@ ID | Autonumber
 Username | Text
 Password | Text
 Year | Int
-IsAdmin | Boolean
+IsAdmin | TinyInt
 
 ## Files
 Name | Type
