@@ -8,4 +8,4 @@ End Point | Description | Authorisation Level | Parameters
 /accounts/change/ | Change the current accounts password | Student | POST: password 
 /accounts/reset/ | Resets an accounts password to Passw0rd | Admin | POST: username
 /accounts/delete/ | Deletes an account | Admin | POST: username OR POST: ID 
-/fetch/links/list | Lists all exists from the database | Student | POST (optional): expiryDate
+/fetch/links/list | Lists all exists from the database | Student | POST (optional): validOnly
