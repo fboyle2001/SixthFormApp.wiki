@@ -13,3 +13,4 @@ End Point | Description | Authorisation Level | Parameters
 /fetch/files/newsletters/list/ | Lists all the newsletter data | Student | POST (optional): validOnly
 /fetch/files/notices/latest/ | Gets the latest notice data | Student | None
 /fetch/files/notices/list/ | Lists all the notices data | Student | POST (optional): validOnly
+/fetch/announcements/list/ | Lists all the announcements | Student | POST: limit
