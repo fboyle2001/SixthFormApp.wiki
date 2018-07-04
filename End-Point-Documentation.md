@@ -10,4 +10,6 @@ End Point | Description | Authorisation Level | Parameters
 /accounts/delete/ | Deletes an account | Admin | POST: username OR POST: ID 
 /fetch/links/list/ | Lists all exists from the database | Student | POST (optional): validOnly
 /fetch/files/newsletters/latest/ | Gets the latest newsletter data | Student | None
-/fetch/files/newsletters/list/ | Lists all newsletter data | Student | POST (optional): validOnly
+/fetch/files/newsletters/list/ | Lists all the newsletter data | Student | POST (optional): validOnly
+/fetch/files/notices/latest/ | Gets the latest notice data | Student | None
+/fetch/files/notices/list/ | Lists all the notices data | Student | POST (optional): validOnly
