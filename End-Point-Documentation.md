@@ -6,3 +6,5 @@ End Point | Description | Authorisation Level | Parameters
 /accounts/details/ | Checks the time remaining and authorisation level of a user | Student | None 
 /accounts/create/ | Creates a new account | Admin | POST: username, year, admin 
 /accounts/change/ | Change the current accounts password | Student | POST: password 
+/accounts/reset/ | Resets an accounts password to Passw0rd | Admin | POST: username
+/accounts/delete/ | Deletes an account | Admin | POST: username OR POST: ID 
