@@ -2,9 +2,11 @@ In order to query the API the client must first be logged in. Look at the 'The L
 
 To make use of the query functionality, it is important that certain files are included:
 
-```javascript<script src="jquery-3.2.1.min.js"></script>
+```javascript
+<script src="jquery-3.2.1.min.js"></script>
 <script src="js.cookie.js"></script>
-<script src="query.js"></script>```
+<script src="query.js"></script>
+```
 
 It is essential that they are included in this order as the dependencies depend on each other.
 
@@ -39,4 +41,5 @@ function loadAnnouncements(data) {
         $.each(data["content"]["records"], function(index, item){
 		$("#announcements").append('<div><h1>' + item["Title"] + '</h1><p>' + item["Content"] + '</p></div>');
 	});
-}```
+}
+```
