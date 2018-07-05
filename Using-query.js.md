@@ -14,7 +14,7 @@ The main function to make use of is `query(url, postData, callback, fatal)` this
 
 Parameter | Description | Example
 ----------|-------------|--------
-url | This is the API endpoint to query | "/accounts/create/"
+url | This is the API endpoint to query | "/accounts/create/" (refer to End Point Documentation)
 postData | The POST data to send to the endpoint | {"username": "NewAccount", "admin": true, "year": 12}
 callback | A function called when the query completes | (see below)
 fatal | A function called if the query fails | (see below)
