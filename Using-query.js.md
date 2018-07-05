@@ -2,9 +2,9 @@ In order to query the API the client must first be logged in. Look at the 'The L
 
 To make use of the query functionality, it is important that certain files are included:
 
-`<script src="jquery-3.2.1.min.js"></script>`<br>
-`<script src="js.cookie.js"></script>`<br>
-`<script src="query.js"></script>`<br>
+```javascript<script src="jquery-3.2.1.min.js"></script>
+<script src="js.cookie.js"></script>
+<script src="query.js"></script>```
 
 It is essential that they are included in this order as the dependencies depend on each other.
 
@@ -19,23 +19,24 @@ fatal | A function called if the query fails | (see below)
 
 A worked example of this is below:
 
-`// Wait until the page has loaded to be sure that the cookies exist`
-`$(document).ready(function () {`
-        `// Query the announcements listing with a limit of 10 announcements`
-	`query("/fetch/announcements/list/", {"limit": 10}, function(data) {`
-                `// On success, run the loadAnnouncements function with the returned data`
-		`loadAnnouncements(data);`
-	`}, function(data) {`
-                `// On failure, alert the user and log the error to the conolse`
-                `console.log(data);`
-		`alert("Unable to retrieve announcements.");`
-	`})`
-`});`
+```javascript
+// Wait until the page has loaded to be sure that the cookies exist
+$(document).ready(function () {
+        // Query the announcements listing with a limit of 10 announcements
+	query("/fetch/announcements/list/", {"limit": 10}, function(data) {
+                // On success, run the loadAnnouncements function with the returned data
+		loadAnnouncements(data);
+	}, function(data) {
+                // On failure, alert the user and log the error to the console
+                console.log(data);
+		alert("Unable to retrieve announcements.");
+	})
+});
 
-`// This function will run when the announcements are loaded`
-`function loadAnnouncements(data) {`
-        `// Loop over each element and display it to the user`
-	`$.each(data["content"]["records"], function(index, item){`
-		`$("#announcements").append('<div><h1>' + item["Title"] + '</h1><p>' + item["Content"] + '</p></div>');`
-	`});`
-`}`
+// This function will run when the announcements are loaded
+function loadAnnouncements(data) {
+        // Loop over each element and display it to the user
+        $.each(data["content"]["records"], function(index, item){
+		$("#announcements").append('<div><h1>' + item["Title"] + '</h1><p>' + item["Content"] + '</p></div>');
+	});
+}```
