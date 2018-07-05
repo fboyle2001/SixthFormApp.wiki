@@ -1,0 +1,11 @@
+In order to query the API the client must first be logged in. Look at the 'The Login Process' first.
+
+To make use of the query functionality, it is important that certain files are included:
+
+`<script src="jquery-3.2.1.min.js"></script>`<br>
+`<script src="js.cookie.js"></script>`<br>
+`<script src="query.js"></script>`<br>
+
+It is essential that they are included in this order as the dependencies depend on each other.
+
+The main function to make use of is `query(url, postData, callback, fatal)` this will allow you to query the API easily.
