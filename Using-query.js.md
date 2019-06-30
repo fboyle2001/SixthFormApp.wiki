@@ -1,6 +1,4 @@
-In order to query the API the client must first be logged in. Look at the 'The Login Process' first.
-
-To make use of the query functionality, it is important that certain files are included:
+In order to query the API the client must first be logged in. Look at the 'The Login Process' first. To make use of the query functionality, it is important that certain files are included:
 
 ```javascript
 <script src="jquery-3.2.1.min.js"></script>
@@ -8,7 +6,7 @@ To make use of the query functionality, it is important that certain files are i
 <script src="query.js"></script>
 ```
 
-It is essential that they are included in this order as the dependencies depend on each other.
+It is essential that they are included in this order as the dependencies depend on each other. These will be automatically included with the __template.html file.
 
 The main function to make use of is `query(url, postData, callback, fatal)` this will allow you to query the API easily.
 
