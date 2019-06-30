@@ -33,7 +33,7 @@ if(!validate(AccessLevel::student)) {
 }
 
 $id = post("id");
-$keyword = post("keyword")
+$keyword = post("keyword");
 
 if($id == null) {
   //handle this
@@ -49,6 +49,37 @@ if($keyword == null) {
 ```
 
 ## Responses and JSON
+Communicating between the server and client requires a standardised protocol that they both can understand. And to allow them to communicate you need to use a data-interchange format. This is not a programming language but rather a way of talking between computers. It's a pre-agreed format for sending the data. This project makes use of JSON (Java Script Object Notation).
+
+A great website to experiment with JSON is [this online editor](https://jsoneditoronline.org/).
+
+For further information check out the [official website](https://www.json.org/) or this [W3Schools tutorial](https://www.w3schools.com/js/js_json_intro.asp) for JavaScript. Whilst it is called JavaScript Object Notation it is actually independent of the programming language and almost all programming languages have parsers and serialisers for it (this includes PHP which we will make use of).
+
+The server will send responses to the client in JSON and the client will then deserialise this into an object that can be used just like any other JavaScript object.
+
+### Our Protocol
+The protocol we decided on is a very simple one:
+
+```json
+{
+  "status": {
+    "code": 200,
+    "description": "Success"
+  },
+  "content": {
+    
+  }
+}
+```
+
+The status block lets you know if the request was a success or not. Check out [the status code page for descriptions of each](https://github.com/fboyle2001/SixthFormApp/wiki/HTTP-Status-Codes) they are just standard HTTP status codes.
+
+The content block is where you return any data you wish. It is simply a key-value mapping of any data you want to send to the client. Try to ensure you only send the data that is needed in order to reduce data usage.
+
+### Sending JSON Responses from the Server
+To make it simple to send responses, we made 2 classes las
+
+### Using JSON Responses with the Client
 
 # Existing Endpoints
 
