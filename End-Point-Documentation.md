@@ -77,9 +77,66 @@ The status block lets you know if the request was a success or not. Check out [t
 The content block is where you return any data you wish. It is simply a key-value mapping of any data you want to send to the client. Try to ensure you only send the data that is needed in order to reduce data usage.
 
 ### Sending JSON Responses from the Server
-To make it simple to send responses, we made 2 classes las
+To make it simple to send responses, we made 2 classes to handle this. These are automatically included with the __default.php template. The ReplyStatus class represents the status block from above and the Reply class handles everything else.
+
+An example of its use in an object-orientated approach is like so:
+```php
+$reply = new Reply();
+
+if(!validate(AccessLevel::student)) {
+  $status = ReplyStatus::withData(403, "Unauthorised access is restricted");
+  // 403 is the code for Forbidden
+  $reply->setStatus($status);
+  // Set the status
+  die($reply->toJson());
+  // Convert to JSON, display it and prevent any further execution
+}
+
+$id = post("id");
+
+if($id == null) {
+  $status = ReplyStatus::withData(400, "Bad request, missing id");
+  // 400 is the HTTP status code for Bad Request
+  $reply->setStatus($status);
+  die($reply->toJson());
+}
+
+// ... some more code ... (assume variables $found and $results exist here)
+
+$reply->setStatus(ReplyStatus::withData(200, "Success"));
+// Use the static constructor instead to create a ReplyStatus instance
+$reply->setValue("found", $found);
+$reply->setValue("results", $results);
+// Set values in the content section
+
+die($reply->toJson());
+// Display and end
+```
+
+The Reply.php and ReplyStatus.php files have some documentation in them to help you understand their methods.
 
 ### Using JSON Responses with the Client
+The query.js file will automatically handle converting the JSON into an actual JavaScript object for you to use. More information about this can be found on [the query page](https://github.com/fboyle2001/SixthFormApp/wiki/Using-query.js).
+
+To parse JSON in JavaScript it is as simple as:
+
+```javascript
+var jsonResponse = '{"content": {"first": 1, "second": true, "third": "Hello World!"}}';
+var jsonResponseObject = JSON.parse(jsonResponse);
+console.log(jsonResponseObject["content"]["first"]);
+console.log(jsonResponseObject["content"]["second"]);
+console.log(jsonResponseObject["content"]["third"]);
+```
+
+This will produce an output of:
+
+```javascript
+1
+true
+Hello World!
+```
+
+A good place to start for any further information is [at W3Schools](https://www.w3schools.com/js/js_json_parse.asp).
 
 # Existing Endpoints
 
