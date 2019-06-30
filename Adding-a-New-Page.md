@@ -44,7 +44,7 @@ Cordova Documentation: https://cordova.apache.org/docs/en/latest/
 This is a custom JavaScript file that we wrote. It's purpose is to load the user's settings such as their theme (includes injecting the CSS, handling dark mode, icons, images and the status bar), scalability, username remembering and the user's push notification ID. It is unlikely you will need to change much in here as it is designed to handle changes to CSS on its own. It is partially documented in the code.
 
 ### query.js
-This is an essential JavaScript file that allows the project to function. Since we have essential created a website here but it is being served by the client rather than the server we need some way to contact the server's database, download content and do anything associated with the server. This file handles this. More information about using this can be found (need to add link to wiki page)
+This is an essential JavaScript file that allows the project to function. Since we have essential created a website here but it is being served by the client rather than the server we need some way to contact the server's database, download content and do anything associated with the server. This file handles this. More information about using this can be found [on the query.js wiki page](https://github.com/fboyle2001/SixthFormApp/wiki/Using-query.js).
 
 # Admin Website
 This is used by the teachers to allow them to post new stuff to the app. It can be accessed [from here](https://mcasixthfrom.000webhostapp.com/sixthadmin/accounts/login.php) (we are aware of the typo!)
