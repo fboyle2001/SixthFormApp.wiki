@@ -55,6 +55,8 @@ To help the user experience, we have a directory for each page. The code for the
 
 To add a new page, navigate to the /resources/php/ folder inside the sixthadmin directory. Copy and paste the file named '__default.php' into the directory that you want the new page to be served from. You will need to adjust the line that says `require("../shared.php");` as this is a relative link. The shared.php file is located at the base of the sixthadmin directory. For example, consider the page located in /announcements/groups/edit/index.php the require shared line in here is `require("../../../shared.php");` because it is 3 directories above the base directory. 
 
+For information about accessing the database, please [view the Database wiki page.](https://github.com/fboyle2001/SixthFormApp/wiki/Database-Design)
+
 # Server API Endpoint
 Before adding new endpoints, it is important to look at the [End Point Documentation ](https://github.com/fboyle2001/SixthFormApp/wiki/End-Point-Documentation) page to understand the flow of application.
 
