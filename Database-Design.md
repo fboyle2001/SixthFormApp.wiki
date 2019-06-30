@@ -1,3 +1,27 @@
+# Using the Database (API and Admin)
+Instead of using mysqli we have used [an alternative called PDO](https://www.php.net/manual/en/book.pdo.php) which stands for [PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php) because of its ability to have prepared statements. These help to prevent [SQL Injection](https://www.w3schools.com/sql/sql_injection.asp) which is a technique to force the database to mistakenly display data that shouldn't be accessed or potentially delete a database from the server. This is obviously a large security aspect and as such **we have opted to use prepared statements everywhere**. 
+
+For more information on prepared statements [see here](https://www.php.net/manual/en/pdo.prepared-statements.php).
+
+The Database.php file that will be automatically included in all of the templates on the server and admin pages ensures that only one Database object is created per instance. This helps with speed and reliability when interfacing with the database. To access the database, simply type:
+
+```php
+Database::get();
+```
+
+And then to create a prepared query, execute it and get the results:
+
+```php
+// assume $username already exists
+
+$selectDataQuery = Database::get()->prepare("SELECT * FROM `accounts` WHERE `Username` = :username");
+$selectDataQuery->execute(["username" => $username]);
+$records = $selectDataQuery->fetchAll(PDO::FETCH_ASSOC);
+
+// now all records matching the query are in the $records variable
+```
+
+# Structure
 ## accounts
 Stores the details of user accounts. The passwords are stored as hashes using BCrypt via PHP.
 
