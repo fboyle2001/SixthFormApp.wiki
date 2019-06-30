@@ -6,11 +6,11 @@ There a few essential thinks when creating new API endpoints. **You must ensure 
 ```php
 include($_SERVER["DOCUMENT_ROOT"] . "/sixthserver/api/api_util.php");
 
-  if(!validate(AccessLevel::student)) {
-    $status = ReplyStatus::withData(403, "Unauthorised access is restricted");
-    $reply = Reply::withStatus($status);
-    die($reply->toJson());
-  }
+if(!validate(AccessLevel::student)) {
+  $status = ReplyStatus::withData(403, "Unauthorised access is restricted");
+  $reply = Reply::withStatus($status);
+  die($reply->toJson());
+}
 ```
 
 This will ensure that only user's with a minimum level of Student can access the content. 
