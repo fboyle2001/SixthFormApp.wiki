@@ -49,7 +49,7 @@ This is an essential JavaScript file that allows the project to function. Since 
 # Admin Website
 This is used by the teachers to allow them to post new stuff to the app. It can be accessed [from here](https://mcasixthfrom.000webhostapp.com/sixthadmin/accounts/login.php) (we are aware of the typo!)
 
-Your student logins will not work for this website because your account is required to be an admin account. To read more about this go to the (add wiki link to the admin page stuff)
+Your student logins will not work for this website because your account is required to be an admin account.
 
 To help the user experience, we have a directory for each page. The code for the page is then put in the index.php file inside this directory. This means that when you navigate to the directory, you do not have to specify a file to access instead the user is simply served the index.php. (Note: This only works with index.html, index.htm, index.php files etc.)
 
